@@ -1,0 +1,40 @@
+X-Lab-Sample: SYNTHETIC PHISHING SAMPLE FOR TRAINING - NOT A REAL EMAIL
+Return-Path: <accounts@billing.example.net>
+Received: from smtp.billing.example.net (smtp.billing.example.net [198.51.100.23])
+	by mx1.example.com with ESMTP id LABSAMPLE02
+	for <analyst.trainee@example.com>; Tue, 03 Nov 2026 16:02:51 +0530
+Authentication-Results: mx1.example.com;
+	spf=pass (example.com: domain of accounts@billing.example.net designates 198.51.100.23 as permitted sender) smtp.mailfrom=billing.example.net;
+	dkim=pass header.d=billing.example.net;
+	dmarc=fail (p=none) header.from=supplier.example.com
+From: "Accounts Receivable" <accounts@supplier.example.com>
+Reply-To: <payments-team@example.net>
+To: <analyst.trainee@example.com>
+Subject: [LAB SAMPLE] Overdue invoice INV-LAB-0000 - action required today
+Date: Tue, 03 Nov 2026 16:02:49 +0530
+Message-ID: <lab-sample-02@billing.example.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="LAB-BOUNDARY-02"
+
+--LAB-BOUNDARY-02
+Content-Type: text/plain; charset="utf-8"
+
+THIS IS A SYNTHETIC LAB SAMPLE. IT IS NOT A REAL EMAIL.
+
+Hello,
+
+Please find the overdue invoice attached. Payment must be made today to avoid
+service suspension. Our bank details have changed; use the new details in the
+attachment and reply to confirm once paid.
+
+Accounts Receivable
+
+--LAB-BOUNDARY-02
+Content-Type: text/plain; charset="utf-8"; name="INV-LAB-0000.pdf.txt"
+Content-Disposition: attachment; filename="INV-LAB-0000.pdf.txt"
+Content-Transfer-Encoding: base64
+
+U3ludGhldGljIGxhYiBhdHRhY2htZW50IGZvciBwaGlzaGluZyB0cmlhZ2UgcHJhY3RpY2UuClRo
+aXMgZmlsZSBpcyBoYXJtbGVzcyB0ZXh0LiBJdCBpcyBub3QgYW4gaW52b2ljZSBhbmQgY29udGFp
+bnMgbm8gY29kZS4K
+--LAB-BOUNDARY-02--

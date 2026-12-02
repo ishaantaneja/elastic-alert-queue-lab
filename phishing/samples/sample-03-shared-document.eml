@@ -1,0 +1,37 @@
+X-Lab-Sample: SYNTHETIC PHISHING SAMPLE FOR TRAINING - NOT A REAL EMAIL
+Return-Path: <notify@docs-share.example.net>
+Received: from out.docs-share.example.net (out.docs-share.example.net [192.0.2.77])
+	by mx1.example.com with ESMTP id LABSAMPLE03
+	for <analyst.trainee@example.com>; Wed, 04 Nov 2026 11:40:05 +0530
+Authentication-Results: mx1.example.com;
+	spf=pass (example.com: domain of notify@docs-share.example.net designates 192.0.2.77 as permitted sender) smtp.mailfrom=docs-share.example.net;
+	dkim=pass header.d=docs-share.example.net;
+	dmarc=fail (p=quarantine) header.from=example.com
+From: "Finance Team (via Document Share)" <finance@example.com>
+To: <analyst.trainee@example.com>
+Subject: [LAB SAMPLE] Finance Team shared "Q4 salary review" with you
+Date: Wed, 04 Nov 2026 11:40:03 +0530
+Message-ID: <lab-sample-03@docs-share.example.net>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="LAB-BOUNDARY-03"
+
+--LAB-BOUNDARY-03
+Content-Type: text/plain; charset="utf-8"
+
+THIS IS A SYNTHETIC LAB SAMPLE. IT IS NOT A REAL EMAIL.
+
+Finance Team shared a document with you: Q4 salary review
+
+Open document: hxxps://docs.example[.]com/q4-salary-review
+(real link target: hxxps://docs-example-com.example[.]net/login?next=q4)
+
+--LAB-BOUNDARY-03
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p><b>THIS IS A SYNTHETIC LAB SAMPLE. IT IS NOT A REAL EMAIL.</b></p>
+<p>Finance Team shared a document with you: <b>Q4 salary review</b></p>
+<p><a href="hxxps://docs-example-com.example[.]net/login?next=q4">hxxps://docs.example[.]com/q4-salary-review</a></p>
+</body></html>
+
+--LAB-BOUNDARY-03--

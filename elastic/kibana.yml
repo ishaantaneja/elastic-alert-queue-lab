@@ -1,0 +1,56 @@
+# Kibana config for the lab. ${VAR} values are read from the container
+# environment, which docker-compose.yml fills from elastic/.env.
+
+server.host: "0.0.0.0"
+server.name: eaql-kibana
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+elasticsearch.username: kibana_system
+elasticsearch.password: "${KIBANA_SYSTEM_PASSWORD}"
+
+xpack.encryptedSavedObjects.encryptionKey: "${KIBANA_ENCRYPTION_KEY}"
+xpack.security.encryptionKey: "${KIBANA_SECURITY_KEY}"
+telemetry.optIn: false
+
+# Fleet preconfiguration: Fleet Server policy, Fleet Server host and outputs.
+# The Windows endpoint policy (Elastic Defend + Windows integration) is created
+# by hand in RUN.md step 5 so you see each setting.
+xpack.fleet.packages:
+  - name: fleet_server
+    version: latest
+  - name: system
+    version: latest
+  - name: elastic_agent
+    version: latest
+
+xpack.fleet.outputs:
+  # Used by the Windows VM agent: Elasticsearch as seen from the VM
+  - id: lab-output-vm
+    name: lab-output-vm
+    type: elasticsearch
+    hosts: ["http://${LAB_HOST_IP}:9200"]
+    is_default: true
+    is_default_monitoring: true
+  # Used by Fleet Server inside Docker
+  - id: lab-output-internal
+    name: lab-output-internal
+    type: elasticsearch
+    hosts: ["http://elasticsearch:9200"]
+
+xpack.fleet.fleetServerHosts:
+  - id: lab-fleet-server-host
+    name: lab-fleet-server-host
+    is_default: true
+    host_urls: ["https://${LAB_HOST_IP}:8220"]
+
+xpack.fleet.agentPolicies:
+  - name: Lab Fleet Server Policy
+    id: lab-fleet-server-policy
+    namespace: default
+    has_fleet_server: true
+    data_output_id: lab-output-internal
+    monitoring_output_id: lab-output-internal
+    package_policies:
+      - name: lab-fleet-server
+        id: lab-fleet-server-pkg
+        package:
+          name: fleet_server

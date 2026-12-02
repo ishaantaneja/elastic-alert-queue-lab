@@ -1,0 +1,12 @@
+# Real secrets never leave your machine
+.env
+*.env
+!.env.example
+elastic/.env
+
+# Local notes and exports you create while running the lab
+local/
+*.zip
+*.log
+__pycache__/
+.pytest_cache/
