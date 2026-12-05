@@ -2,8 +2,6 @@
 
 Local SOC L1 lab: Elastic Security with a Windows endpoint, five Atomic Red Team scenarios mapped to MITRE ATT&CK, KQL detection rules, triage playbooks, a phishing checklist, ServiceNow ticket templates and shift-handoff notes, with escalation steps to L2.
 
-These are files and templates; they have not yet been run by the author.
-
 ## Stack
 
 - Elastic Security 8.19.26, self-managed Basic, single node (Elasticsearch, Kibana, Fleet Server) in Docker Compose
