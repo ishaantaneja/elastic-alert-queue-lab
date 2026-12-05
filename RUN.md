@@ -257,4 +257,3 @@ Record, from your own run:
 - Your phishing verdicts for the three samples.
 - Your shift handoff note.
 
-Until you have done this, describe the project as built and written (files, rules, playbooks, templates). After you have run every step above and have your own records, you may say you deployed the lab, ran the five scenarios, triaged the alerts in Kibana, logged them as tickets (ServiceNow only if you used a PDI), worked the phishing samples and wrote shift-handoff notes. Only claim what you actually did.
